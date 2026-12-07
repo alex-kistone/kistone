@@ -211,7 +211,7 @@ const NeedRequestPage = () => {
 
         {step === 5 && sentTo && (
           <div className="mx-auto max-w-xl text-center">
-            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-ks-pink-100">
+            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-ks-green-100">
               <MailCheck className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
             </div>
             <StepTitle title="Ouvrez votre boîte mail" />
@@ -270,7 +270,7 @@ const NeedRequestPage = () => {
                 placeholder="prenom@entreprise.fr"
                 aria-invalid={!!error}
                 aria-describedby={error ? "need-error" : undefined}
-                className="h-14 min-w-0 flex-1 rounded-[14px] border border-[rgba(20,19,18,0.12)] bg-white px-5 text-base text-ks-ink outline-none placeholder:text-ks-subtle focus-visible:ring-2 focus-visible:ring-ks-pink focus-visible:ring-offset-2"
+                className="h-14 min-w-0 flex-1 rounded-[14px] border border-[rgba(20,19,18,0.12)] bg-white px-5 text-base text-ks-ink outline-none placeholder:text-ks-subtle focus-visible:ring-2 focus-visible:ring-ks-green-ink focus-visible:ring-offset-2"
               />
               <button type="submit" disabled={sending} className={primaryButton}>
                 {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}

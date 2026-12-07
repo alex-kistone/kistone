@@ -47,7 +47,7 @@ function FunctionsUnderline({ words }: { words: string[] }) {
         ))}
       </ul>
       <span
-        className="absolute bottom-0 left-0 h-[3px] rounded-full bg-ks-pink transition-[transform,width] duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)]"
+        className="absolute bottom-0 left-0 h-[3px] rounded-full bg-ks-green transition-[transform,width] duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)]"
         style={bar ? { width: bar.width, transform: `translateX(${bar.left}px)` } : { width: 0 }}
         aria-hidden="true"
       />
@@ -86,8 +86,8 @@ function ProfileCard({ r, hidden }: { r: Recruiter; hidden?: boolean }) {
 function HeroDecor() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 hidden xl:block" aria-hidden="true">
-      {/* Halo du dégradé derrière le titre */}
-      <div className="absolute left-1/2 top-[120px] h-[420px] w-[880px] -translate-x-1/2 rounded-full opacity-[0.16] blur-[90px]" style={{ background: "linear-gradient(100deg, #FF2E6E, #B14DF5 55%, #4C7DFF)" }} />
+      {/* Halo vert pastel derrière le titre */}
+      <div className="absolute left-1/2 top-[120px] h-[420px] w-[880px] -translate-x-1/2 rounded-full opacity-[0.35] blur-[90px]" style={{ background: "#A8D8B9" }} />
     </div>
   );
 }

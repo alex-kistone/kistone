@@ -114,7 +114,7 @@ const KanbanCard = ({
       {profile.user_id && (
         <button
           onClick={(e) => { e.stopPropagation(); onChat(); }}
-          className="rounded-md p-1 text-muted-foreground hover:bg-primary/10 hover:text-primary"
+          className="rounded-md p-1 text-muted-foreground hover:bg-primary/10 hover:text-primary-ink"
           title="Message"
         >
           <MessageCircle className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ const KanbanCard = ({
           href={profile.linkedin_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-md p-1 text-muted-foreground hover:text-primary"
+          className="rounded-md p-1 text-muted-foreground hover:text-primary-ink"
           onClick={(e) => e.stopPropagation()}
         >
           <Linkedin className="h-3.5 w-3.5" />

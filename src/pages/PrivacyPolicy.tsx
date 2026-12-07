@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
               <li><strong>Droit de limitation</strong> : demander la limitation du traitement</li>
             </ul>
             <p>Pour exercer ces droits, contactez-nous à [Email de contact RGPD].</p>
-            <p>Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">CNIL</a>.</p>
+            <p>Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-primary-ink hover:underline">CNIL</a>.</p>
           </section>
 
           <section>

@@ -266,8 +266,8 @@ const Profile = () => {
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) el.focus({ preventScroll: true });
     const box = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.parentElement ?? el : el;
-    box.classList.add("ring-2", "ring-primary", "ring-offset-4");
-    window.setTimeout(() => box.classList.remove("ring-2", "ring-primary", "ring-offset-4"), 1800);
+    box.classList.add("ring-2", "ring-primary-ink", "ring-offset-4");
+    window.setTimeout(() => box.classList.remove("ring-2", "ring-primary-ink", "ring-offset-4"), 1800);
   };
 
   const isRpo = vertical === "rpo";

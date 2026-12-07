@@ -47,7 +47,7 @@ const C = {
   bg: "#F5F1EA", ink: "#141312", ink2: "#3D3A36", muted: "#5E5A54", subtle: "#6B665F", mono: "#4A4640",
   line: "rgba(20,19,18,0.07)", soft: "#F3EEE6", green: "#17663F", greenDot: "#2F9A63", orange: "#94471A", orangeDot: "#E07A3A",
 };
-const GRAD = ["#FF2E6E", "#B14DF5", "#4C7DFF"];
+const GRAD = ["#3A8660", "#3A8660", "#3A8660"]; // accent vert (charte sales.kistone.fr), sans dégradé
 
 /** Teintes des tuiles : RPO en abricot (charte), familles IA dans leur teinte ; secteurs en bleu. */
 function tints(vertical?: string | null): { main: Palette; sectors: Palette } {
@@ -178,9 +178,9 @@ export async function drawProfileSheet(canvas: HTMLCanvasElement, spec: SheetSpe
   // Fond crème, halos dans les coins, grand éclair en filigrane
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, SHEET_W, SHEET_H);
-  halo(ctx, 760, 40, 520, 560, "255,46,110", 0.24);
-  halo(ctx, 0, SHEET_H, 420, 420, "177,77,245", 0.16);
-  halo(ctx, SHEET_W, SHEET_H, 420, 440, "76,125,255", 0.2);
+  halo(ctx, 760, 40, 520, 560, "168,216,185", 0.5);
+  halo(ctx, 0, SHEET_H, 420, 420, "124,194,154", 0.22);
+  halo(ctx, SHEET_W, SHEET_H, 420, 440, "168,216,185", 0.35);
   ctx.save();
   const boltH = SHEET_H * 1.3;
   ctx.translate(SHEET_W * 0.66, -0.12 * SHEET_H);

@@ -20,7 +20,7 @@ export type CardSpec = {
 
 const W = 1080;
 const H = 1350;
-const C = { bg: "#F5F1EA", ink: "#141312", muted: "#5E5A54", subtle: "#6B665F", pink: "#FF2E6E", border: "rgba(20,19,18,0.08)", watermark: "#E8E1D5", highlight: "rgba(255,46,110,0.28)" };
+const C = { bg: "#F5F1EA", ink: "#141312", muted: "#5E5A54", subtle: "#6B665F", pink: "#3A8660", border: "rgba(20,19,18,0.08)", watermark: "#E8E1D5", highlight: "rgba(168,216,185,0.75)" };
 
 /** Tuile de prix : « 650 € » devient la valeur « 650 » et l'unité « € HT/j ». */
 export const priceTile = (label: string, raw: string): CardTile => ({

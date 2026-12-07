@@ -64,12 +64,12 @@ export default function MatchFeed() {
                 </div>
                 <p className="truncate text-[13px] text-ks-subtle">{r.role} · {r.xp}</p>
                 <div className="mt-2 h-[5px] rounded-full bg-ks-secondary">
-                  <div className={`h-[5px] origin-left rounded-full bg-ks-pink ${fresh ? "ks-bar-fill" : ""}`} style={{ width: `${score}%` }} />
+                  <div className={`h-[5px] origin-left rounded-full bg-ks-green ${fresh ? "ks-bar-fill" : ""}`} style={{ width: `${score}%` }} />
                 </div>
               </div>
               <span className="shrink-0 font-ks-display text-[22px] font-semibold tracking-[-0.03em]">
                 {score}
-                <span className="text-[13px] text-ks-pink">%</span>
+                <span className="text-[13px] text-ks-green-ink">%</span>
               </span>
             </li>
           );

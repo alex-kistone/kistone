@@ -31,7 +31,7 @@ export default function SignupSent({ email, redirectTo, onBack, pendingNeed }: P
 
   return (
     <main className="mx-3 my-8 flex max-w-[480px] flex-col items-center rounded-[28px] border border-border bg-card px-5 py-10 text-center shadow-md sm:mx-auto sm:my-16 sm:px-10 sm:py-12">
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-ks-pink-100">
+      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-[16px] bg-ks-green-100">
         <MailCheck className="h-6 w-6 text-foreground" strokeWidth={1.8} aria-hidden="true" />
       </div>
       <h1 className="mb-3 font-heading text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[40px]">

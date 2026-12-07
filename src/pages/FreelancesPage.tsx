@@ -22,7 +22,7 @@ const RPO_PIPELINE = [
   { role: "Développeur backend", client: "Scale-up SaaS", status: "Entretien client", bg: palettes.blue.soft, fg: palettes.blue.ink },
   { role: "Data engineer", client: "Fintech", status: "Offre acceptée", bg: "#E8F5EE", fg: "#17663F" },
   { role: "Contrôleur de gestion", client: "ETI industrielle", status: "Sourcing", bg: palettes.sand.soft, fg: palettes.sand.ink },
-  { role: "Account executive", client: "Éditeur SaaS", status: "Short-list envoyée", bg: "#FFE3EC", fg: "#8F1747" },
+  { role: "Account executive", client: "Éditeur SaaS", status: "Short-list envoyée", bg: "#E3F2E8", fg: "#2E6B4A" },
 ];
 const LOGIN = "/register";
 
@@ -48,7 +48,7 @@ const BENEFITS: { tag: string; title: string; text: string; palette: PaletteName
               <span className="block truncate text-[14px] font-semibold">{o.t}</span>
               <span className="block truncate text-[12px] text-ks-subtle">{o.m}</span>
             </span>
-            <span className="shrink-0 rounded-full bg-ks-pink px-3 py-1 text-[12px] font-semibold text-white">Me positionner</span>
+            <span className="shrink-0 rounded-full bg-ks-green px-3 py-1 text-[12px] font-semibold text-ks-ink">Me positionner</span>
           </li>
         ))}
       </ul>
@@ -267,10 +267,10 @@ export default function FreelancesPage() {
           <ul className="flex flex-col">
             {FREELANCE_STRIKE.items.map((item) => (
               <li key={item} className="flex min-h-[50px] items-center gap-3 border-b border-[rgba(20,19,18,0.08)] py-2 text-[15px] text-ks-soft md:min-h-[54px] md:gap-3.5 md:text-base">
-                <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-white text-[#B14DF5] md:h-6 md:w-6" aria-hidden="true">
+                <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-white text-ks-subtle md:h-6 md:w-6" aria-hidden="true">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </span>
-                <span className="line-through decoration-[rgba(177,77,245,0.55)] decoration-[length:1.5px]">{item}</span>
+                <span className="line-through decoration-[rgba(20,19,18,0.35)] decoration-[length:1.5px]">{item}</span>
               </li>
             ))}
           </ul>
@@ -296,7 +296,7 @@ export default function FreelancesPage() {
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="rounded-[24px] border border-[rgba(20,19,18,0.06)] bg-white p-6 shadow-ks-card">
-              <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">Étape 0{i + 1}</span>
+              <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">Étape 0{i + 1}</span>
               <h3 className="mt-3 font-ks-display text-[20px] font-semibold tracking-[-0.02em]">{s.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.55] text-ks-soft">{s.desc}</p>
             </li>
@@ -309,7 +309,7 @@ export default function FreelancesPage() {
         <ul className="mt-8 grid max-w-[900px] gap-3 md:grid-cols-2">
           {CRITERIA.map((c) => (
             <li key={c} className="flex gap-3 rounded-[20px] bg-white p-5 text-[15px] leading-[1.55] text-ks-ink-2 shadow-ks-card">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF2E6E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A8660" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {c}
             </li>
           ))}
@@ -323,7 +323,7 @@ export default function FreelancesPage() {
             <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
                 {f.q}
-                <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="text-ks-green-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <p className="mt-3 text-[15px] leading-[1.6] text-ks-soft">{f.a}</p>
             </details>

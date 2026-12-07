@@ -13,7 +13,7 @@ export default function WhyMarketplace() {
       <article className="ks-lift ks-reveal relative flex min-h-[280px] flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-ks-dark p-8 text-ks-dark-fg md:col-span-2 md:p-10">
         <div
           className="pointer-events-none absolute -right-[90px] -top-[90px] h-[300px] w-[300px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(177,77,245,0.35), rgba(255,46,110,0.12) 45%, rgba(76,125,255,0) 72%)" }}
+          style={{ background: "radial-gradient(circle, rgba(168,216,185,0.22), rgba(168,216,185,0.07) 45%, rgba(168,216,185,0) 72%)" }}
           aria-hidden="true"
         />
         <div className="relative flex flex-col gap-3.5">

@@ -546,7 +546,7 @@ const ClientDashboard = () => {
                       <Button
                         size={needSuggestions.length > 0 ? "sm" : "default"}
                         variant={needSuggestions.length > 0 ? "outline" : "default"}
-                        className={needSuggestions.length > 0 ? "gap-2" : "gap-2 bg-accent px-5 font-semibold text-accent-foreground shadow-ks-pink-sm hover:bg-accent/90"}
+                        className={needSuggestions.length > 0 ? "gap-2" : "gap-2 bg-accent px-5 font-semibold text-accent-foreground shadow-ks-green-sm hover:bg-accent/90"}
                         onClick={() => handleMatch(need.id)}
                         disabled={isMatching}
                       >

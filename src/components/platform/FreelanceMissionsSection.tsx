@@ -279,7 +279,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
             </div>
             <div className="text-right shrink-0">
               <div className="text-xs text-muted-foreground">Mon TJM</div>
-              <div className="text-2xl font-bold text-primary">{selectedMission.recruiter_tjm}€<span className="text-sm font-normal text-muted-foreground">/j</span></div>
+              <div className="text-2xl font-bold text-primary-ink">{selectedMission.recruiter_tjm}€<span className="text-sm font-normal text-muted-foreground">/j</span></div>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
         ) : (
         <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
           <h3 className="mb-4 text-lg font-semibold flex items-center gap-2">
-            <Briefcase className="h-5 w-5 text-primary" />
+            <Briefcase className="h-5 w-5 text-primary-ink" />
             Compte-rendu d'activité
           </h3>
 
@@ -356,9 +356,9 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
                   onClick={() => !off && canEdit && toggleDay(dateStr)}
                   className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border text-sm font-medium transition-all sm:text-base ${
                     off ? "border-transparent bg-muted/40 text-muted-foreground/40 cursor-default"
-                    : value === 1 ? "border-primary bg-primary/15 text-primary ring-1 ring-primary/30"
+                    : value === 1 ? "border-primary-ink bg-primary/15 text-primary-ink ring-1 ring-primary-ink/30"
                     : value === 0.5 ? "border-accent bg-accent/15 text-accent-foreground ring-1 ring-accent/30"
-                    : canEdit ? "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/5 cursor-pointer"
+                    : canEdit ? "border-border bg-card text-foreground hover:border-primary-ink/50 hover:bg-primary/5 cursor-pointer"
                     : "border-border bg-card text-foreground cursor-default"
                   }`}
                 >
@@ -372,7 +372,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
 
           {/* Legend */}
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-primary bg-primary/15" /> Journée complète</span>
+            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-primary-ink bg-primary/15" /> Journée complète</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-accent bg-accent/15" /> Demi-journée</span>
             <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-border bg-card" /> Non travaillé</span>
             <span className="flex items-center gap-1.5"><span className="relative h-3 w-3 rounded bg-muted/40"><span className="absolute right-0 top-0 h-1.5 w-1.5 rounded-full bg-destructive/60" /></span> Férié</span>
@@ -450,7 +450,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
                   key={ts.id}
                   onClick={() => { setCurrentMonth(ts.month); setCurrentYear(ts.year); }}
                   className={`w-full flex items-center justify-between rounded-lg border p-3 text-sm transition-colors hover:bg-muted/50 ${
-                    ts.month === currentMonth && ts.year === currentYear ? "border-primary bg-primary/5" : "border-border"
+                    ts.month === currentMonth && ts.year === currentYear ? "border-primary-ink bg-primary/5" : "border-border"
                   }`}
                 >
                   <span className="font-medium">{MONTH_NAMES[ts.month - 1]} {ts.year}</span>
@@ -474,7 +474,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
         <button
           key={m.id}
           onClick={() => setSelectedMission(m)}
-          className="w-full rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
+          className="w-full rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary-ink/30 hover:bg-primary/5"
         >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 flex-1">
@@ -493,7 +493,7 @@ const FreelanceMissionsSection = ({ userId }: { userId: string }) => {
             </div>
             <div className="text-right shrink-0">
               <div className="text-xs text-muted-foreground">Mon TJM</div>
-              <div className="text-lg font-bold text-primary">{m.recruiter_tjm}€<span className="text-xs font-normal text-muted-foreground">/j</span></div>
+              <div className="text-lg font-bold text-primary-ink">{m.recruiter_tjm}€<span className="text-xs font-normal text-muted-foreground">/j</span></div>
             </div>
           </div>
         </button>

@@ -312,7 +312,7 @@ const DashboardFilters = ({
         {/* TJM Range */}
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className={`h-8 text-xs ${tjmActive ? "border-primary text-primary" : ""}`}>
+            <Button variant="outline" size="sm" className={`h-8 text-xs ${tjmActive ? "border-primary-ink text-primary-ink" : ""}`}>
               {tjmActive ? `${tjmRange[0]}€ - ${tjmRange[1]}€` : "Range TJM"}
             </Button>
           </PopoverTrigger>
@@ -346,7 +346,7 @@ const DashboardFilters = ({
         {verticalFilter !== "all" && (
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className={`h-8 text-xs ${skillsFilter.length > 0 ? "border-primary text-primary" : ""}`}>
+            <Button variant="outline" size="sm" className={`h-8 text-xs ${skillsFilter.length > 0 ? "border-primary-ink text-primary-ink" : ""}`}>
               {specialtyLabel} {skillsFilter.length > 0 && `(${skillsFilter.length})`}
             </Button>
           </PopoverTrigger>
@@ -381,7 +381,7 @@ const DashboardFilters = ({
         {verticalFilter === "rpo" && (
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className={`h-8 text-xs ${techFilter.length > 0 ? "border-primary text-primary" : ""}`}>
+            <Button variant="outline" size="sm" className={`h-8 text-xs ${techFilter.length > 0 ? "border-primary-ink text-primary-ink" : ""}`}>
               Spécialités Tech {techFilter.length > 0 && `(${techFilter.length})`}
             </Button>
           </PopoverTrigger>
@@ -404,7 +404,7 @@ const DashboardFilters = ({
 
         {/* Remote */}
         <Select value={remoteFilter} onValueChange={setRemoteFilter}>
-          <SelectTrigger className={`h-8 w-[150px] text-xs ${remoteFilter !== "all" ? "border-primary text-primary" : ""}`} aria-label="Politique de remote">
+          <SelectTrigger className={`h-8 w-[150px] text-xs ${remoteFilter !== "all" ? "border-primary-ink text-primary-ink" : ""}`} aria-label="Politique de remote">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -418,7 +418,7 @@ const DashboardFilters = ({
         {/* Secteurs */}
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className={`h-8 text-xs ${sectorsFilter.length > 0 ? "border-primary text-primary" : ""}`}>
+            <Button variant="outline" size="sm" className={`h-8 text-xs ${sectorsFilter.length > 0 ? "border-primary-ink text-primary-ink" : ""}`}>
               Secteurs {sectorsFilter.length > 0 && `(${sectorsFilter.length})`}
             </Button>
           </PopoverTrigger>
@@ -444,7 +444,7 @@ const DashboardFilters = ({
         {/* Note admin (étoiles) */}
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" size="sm" className={`h-8 gap-1 text-xs ${ratingFilter > 0 ? "border-primary text-primary" : ""}`}>
+            <Button variant="outline" size="sm" className={`h-8 gap-1 text-xs ${ratingFilter > 0 ? "border-primary-ink text-primary-ink" : ""}`}>
               <Star className={`h-3 w-3 ${ratingFilter > 0 ? "fill-amber-400 text-amber-400" : ""}`} />
               {ratingFilter > 0 ? `≥ ${ratingFilter}★` : "Note"}
             </Button>

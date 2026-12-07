@@ -6,13 +6,13 @@ type Variant = "primary" | "secondary" | "dark" | "ghost-dark" | "studio" | "stu
 type Size = "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "ks-btn bg-ks-pink font-semibold text-white shadow-ks-pink-sm",
+  primary: "ks-btn bg-ks-green font-semibold text-ks-ink shadow-ks-green-sm",
   secondary: "ks-ghost border border-ks-line-strong bg-white font-medium text-ks-ink hover:text-white focus-visible:text-white",
   dark: "ks-btn bg-ks-dark font-semibold text-ks-dark-fg",
   "ghost-dark": "ks-ghost-dark border border-[rgba(245,241,234,0.22)] font-medium text-ks-dark-fg",
-  // Studio : noir à contour dégradé (fonds clairs) ou aplat dégradé (fonds sombres)
+  // Bouton principal de la charte sales.kistone.fr : vert pastel, texte encre
   studio: "ks-btn ks-grad-border font-semibold",
-  "studio-fill": "ks-btn ks-grad-bg font-semibold text-white shadow-[0_14px_30px_-14px_rgba(120,90,220,0.6)]",
+  "studio-fill": "ks-btn ks-grad-bg font-semibold text-ks-ink shadow-ks-green-sm",
 };
 
 const SIZES: Record<Size, string> = {
@@ -26,9 +26,9 @@ const SIZES: Record<Size, string> = {
  * au-dessus. Pas de balayage sur les variantes studio (dégradé).
  */
 const WIPE: Partial<Record<Variant, string>> = {
-  primary: "bg-ks-dark",
-  secondary: "bg-ks-pink",
-  dark: "bg-ks-pink",
+  primary: "bg-ks-green-hover",
+  secondary: "bg-ks-green-ink",
+  dark: "bg-ks-green-ink",
   "ghost-dark": "bg-[rgba(245,241,234,0.14)]",
 };
 

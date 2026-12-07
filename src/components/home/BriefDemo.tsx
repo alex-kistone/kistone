@@ -118,7 +118,7 @@ export default function BriefDemo() {
               ))}
             </div>
 
-            <div className="rounded-[20px] border border-[rgba(20,19,18,0.08)] bg-ks-bg p-4 transition-colors focus-within:border-ks-pink sm:p-5">
+            <div className="rounded-[20px] border border-[rgba(20,19,18,0.08)] bg-ks-bg p-4 transition-colors focus-within:border-ks-green-ink sm:p-5">
               <label htmlFor="home-brief" className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-subtle">
                 Votre besoin{!own && <span className="normal-case tracking-normal"> · cliquez pour écrire le vôtre</span>}
               </label>
@@ -156,7 +156,7 @@ export default function BriefDemo() {
 
             <div aria-live="polite">
               <p className={cn("flex items-center gap-2 text-sm font-medium transition-opacity duration-300", showCriteria ? "text-ks-ink" : "text-ks-subtle")}>
-                <span className={cn("flex h-6 w-6 items-center justify-center rounded-full", showCriteria ? "bg-ks-pink-100 text-ks-pink-ink" : "bg-ks-muted")}>
+                <span className={cn("flex h-6 w-6 items-center justify-center rounded-full", showCriteria ? "bg-ks-green-100 text-ks-green-deep" : "bg-ks-muted")}>
                   <SparkIcon />
                 </span>
                 {own ? "L'IA extraira les critères à l'étape suivante" : "Critères extraits par l'IA"}

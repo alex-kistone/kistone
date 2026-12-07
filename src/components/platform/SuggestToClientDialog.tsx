@@ -123,7 +123,7 @@ const SuggestToClientDialog = ({ profile, open, onClose }: SuggestToClientDialog
               return (
                 <label
                   key={need.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${checked ? "border-primary bg-primary/5" : "border-border hover:bg-muted/50"}`}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${checked ? "border-primary-ink bg-primary/5" : "border-border hover:bg-muted/50"}`}
                 >
                   <Checkbox
                     checked={checked}

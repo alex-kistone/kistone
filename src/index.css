@@ -14,8 +14,9 @@
     --popover: 0 0% 100%;
     --popover-foreground: 30 5% 7%;
 
-    --primary: 342 100% 59%;        /* #FF2E6E, le seul rose, en aplat */
-    --primary-foreground: 0 0% 100%;
+    --primary: 141 39% 75%;         /* #A8D8B9 vert pastel (charte sales.kistone.fr) */
+    --primary-foreground: 30 5% 7%;  /* encre sur vert pastel */
+    --primary-ink: 150 40% 38%;     /* #3A8660 vert lisible : textes, liens, bordures actives */
 
     --secondary: 39 32% 90%;        /* #EDE7DC */
     --secondary-foreground: 30 5% 7%;
@@ -23,32 +24,32 @@
     --muted: 37 35% 93%;            /* #F3EEE6 */
     --muted-foreground: 36 6% 35%;  /* #5E5A54 */
 
-    /* L'accent de l'app sert à mettre en avant : c'est le même rose */
-    --accent: 342 100% 59%;
-    --accent-foreground: 0 0% 100%;
+    /* Accent de l'app : vert très clair pour les survols et sélections */
+    --accent: 140 39% 92%;          /* #E3F2E8 vert très clair : survols, sélections */
+    --accent-foreground: 30 5% 7%;
 
     --destructive: 3 65% 49%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 37 23% 86%;           /* filet doux, jamais noir */
     --input: 38 20% 81%;
-    --ring: 342 100% 59%;
+    --ring: 150 40% 38%;            /* #3A8660 */
 
     --radius: 0.875rem;
     /* Anciennes ombres dures neutralisées en ombres douces */
     --shadow-brutal: 0 1px 2px rgba(20,19,18,0.04), 0 18px 40px -24px rgba(60,40,20,0.16);
     --shadow-brutal-lg: 0 2px 4px rgba(20,19,18,0.04), 0 28px 56px -24px rgba(60,40,20,0.26);
     --shadow-brutal-xl: 0 2px 4px rgba(20,19,18,0.04), 0 28px 56px -24px rgba(60,40,20,0.26);
-    --shadow-brutal-accent: 0 14px 30px -12px rgba(255,46,110,0.6);
+    --shadow-brutal-accent: 0 14px 30px -14px rgba(58,134,96,0.45);
 
     --sidebar-background: 38 35% 94%;
     --sidebar-foreground: 30 5% 7%;
-    --sidebar-primary: 342 100% 59%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 141 39% 75%;
+    --sidebar-primary-foreground: 30 5% 7%;
     --sidebar-accent: 37 35% 93%;
     --sidebar-accent-foreground: 30 5% 7%;
     --sidebar-border: 37 23% 86%;
-    --sidebar-ring: 342 100% 59%;
+    --sidebar-ring: 150 40% 38%;
     /* Graphiques : les teintes des cartes (apricot, blue, sage, lilac, teal) */
     --chart-1: 23 73% 55%;
     --chart-2: 215 61% 53%;
@@ -81,8 +82,9 @@
     --popover: 30 7% 11%;
     --popover-foreground: 38 35% 94%;
 
-    --primary: 342 100% 59%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 141 39% 75%;
+    --primary-foreground: 30 5% 7%;
+    --primary-ink: 141 39% 75%;
 
     --secondary: 30 8% 15%;
     --secondary-foreground: 38 35% 94%;
@@ -90,24 +92,24 @@
     --muted: 30 8% 15%;
     --muted-foreground: 36 10% 70%;
 
-    --accent: 342 100% 59%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 145 18% 18%;
+    --accent-foreground: 38 35% 94%;
 
     --destructive: 3 65% 55%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 30 8% 19%;
     --input: 30 8% 22%;
-    --ring: 342 100% 59%;
+    --ring: 141 39% 75%;
 
     --sidebar-background: 30 7% 11%;
     --sidebar-foreground: 38 35% 94%;
-    --sidebar-primary: 342 100% 59%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 141 39% 75%;
+    --sidebar-primary-foreground: 30 5% 7%;
     --sidebar-accent: 30 8% 15%;
     --sidebar-accent-foreground: 38 35% 94%;
     --sidebar-border: 30 8% 19%;
-    --sidebar-ring: 342 100% 59%;
+    --sidebar-ring: 141 39% 75%;
     --sidebar: 30 7% 11%;
   }
 }

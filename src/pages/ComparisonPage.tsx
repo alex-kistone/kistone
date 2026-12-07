@@ -76,7 +76,7 @@ export default function ComparisonPage() {
             Mis à jour le <time dateTime={COMPARISON.date}>{formatDate(COMPARISON.date)}</time> · {PLAYERS.length} acteurs comparés
           </p>
           <div className="mt-8 max-w-[860px] rounded-[24px] border border-[rgba(20,19,18,0.08)] bg-white p-6 shadow-ks-card">
-            <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">En bref</p>
+            <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">En bref</p>
             <p className="mt-2 text-[17px] leading-[1.6] text-ks-ink-2">{COMPARISON.answer}</p>
           </div>
         </header>
@@ -129,7 +129,7 @@ export default function ComparisonPage() {
         <PageSection title="Les acteurs en détail" bolt="-left-24 top-40 h-[360px] w-auto rotate-[-14deg]">
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {PLAYERS.map((p, i) => (
-              <section key={p.name} id={anchor(p.name)} className={cn("scroll-mt-28 rounded-[28px] bg-white p-7 shadow-ks-card", p.name === "Kistone" && "ring-2 ring-ks-pink lg:col-span-2")}>
+              <section key={p.name} id={anchor(p.name)} className={cn("scroll-mt-28 rounded-[28px] bg-white p-7 shadow-ks-card", p.name === "Kistone" && "ring-2 ring-ks-green-ink lg:col-span-2")}>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-ks-mono text-[12px] text-ks-subtle">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="font-ks-display text-[26px] font-bold tracking-[-0.03em]">{p.name}</h2>
@@ -139,7 +139,7 @@ export default function ComparisonPage() {
                 <h3 className="mt-5 font-ks-display text-[17px] font-semibold">Points forts</h3>
                 <ul className="mt-2 space-y-1.5 text-[15px] leading-[1.55] text-ks-ink-2">
                   {p.strengths.map((s) => (
-                    <li key={s} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{s}</li>
+                    <li key={s} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-green" aria-hidden="true" />{s}</li>
                   ))}
                 </ul>
                 <p className="mt-5 text-[14px] text-ks-soft"><strong className="font-semibold text-ks-ink">Recruteurs :</strong> {p.recruiters}</p>
@@ -151,7 +151,7 @@ export default function ComparisonPage() {
                     <Cta href={ROUTES.freelance} variant="secondary">Rejoindre en tant que freelance</Cta>
                   </div>
                 ) : (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" className="mt-5 inline-block text-[14px] font-medium text-ks-pink hover:underline">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" className="mt-5 inline-block text-[14px] font-medium text-ks-green-ink hover:underline">
                     Voir le site de {p.name} ↗
                   </a>
                 )}
@@ -165,7 +165,7 @@ export default function ComparisonPage() {
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             {COMPARISON.questions.map((q, i) => (
               <li key={q.title} className="rounded-[24px] bg-white p-6 shadow-ks-card">
-                <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">0{i + 1}</span>
+                <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">0{i + 1}</span>
                 <h3 className="mt-3 font-ks-display text-[19px] font-semibold tracking-[-0.02em]">{q.title}</h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-ks-soft">{q.desc}</p>
               </li>
@@ -180,7 +180,7 @@ export default function ComparisonPage() {
               <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
                   {f.q}
-                  <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="text-ks-green-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
                 <p className="mt-3 text-[15px] leading-[1.6] text-ks-soft">{f.a}</p>
               </details>

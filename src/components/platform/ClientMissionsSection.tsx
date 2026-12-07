@@ -258,7 +258,7 @@ const ClientMissionsSection = ({ userId }: { userId: string }) => {
           return (
             <div key={dayNum} className={`relative flex aspect-square flex-col items-center justify-center rounded-lg border text-sm font-medium sm:text-base ${
               weekend ? "border-transparent bg-muted/40 text-muted-foreground/40"
-              : value === 1 ? "border-primary bg-primary/15 text-primary ring-1 ring-primary/30"
+              : value === 1 ? "border-primary-ink bg-primary/15 text-primary-ink ring-1 ring-primary-ink/30"
               : value === 0.5 ? "border-accent bg-accent/15 text-accent-foreground ring-1 ring-accent/30"
               : "border-border bg-card text-foreground"
             }`}>
@@ -453,7 +453,7 @@ const ClientMissionsSection = ({ userId }: { userId: string }) => {
           <div>
             <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Consultant</h3>
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary-ink">
                 <User className="h-6 w-6" />
               </div>
               <div>
@@ -561,7 +561,7 @@ const ClientMissionsSection = ({ userId }: { userId: string }) => {
               </div>
               <div className="text-right shrink-0">
                 <div className="text-xs text-muted-foreground">TJM</div>
-                <div className="text-lg font-bold text-primary">{m.client_tjm}€<span className="text-xs font-normal text-muted-foreground">/j</span></div>
+                <div className="text-lg font-bold text-primary-ink">{m.client_tjm}€<span className="text-xs font-normal text-muted-foreground">/j</span></div>
               </div>
             </div>
           </button>

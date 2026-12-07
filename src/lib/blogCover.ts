@@ -52,12 +52,12 @@ export async function renderBlogCover(title: string): Promise<Blob> {
   if (!ctx) throw new Error("Dessin impossible dans ce navigateur.");
   ctx.scale(COVER_SCALE, COVER_SCALE);
 
-  // Fond crème et trois halos vifs : rose en haut à droite, violet en bas à gauche, bleu en bas à droite
+  // Fond crème et trois halos verts (charte sales.kistone.fr)
   ctx.fillStyle = CREAM;
   ctx.fillRect(0, 0, W, H);
-  halo(ctx, 0.88, 0.08, 0.6, 0.7, "255,46,110", 0.3);
-  halo(ctx, 0.04, 1, 0.5, 0.55, "177,77,245", 0.2);
-  halo(ctx, 1, 1, 0.5, 0.55, "76,125,255", 0.26);
+  halo(ctx, 0.88, 0.08, 0.6, 0.7, "168,216,185", 0.55);
+  halo(ctx, 0.04, 1, 0.5, 0.55, "124,194,154", 0.25);
+  halo(ctx, 1, 1, 0.5, 0.55, "168,216,185", 0.4);
 
   // Titre : la taille et le retrait de l'éclair sont calculés pour qu'ils ne se touchent jamais
   const measure = (text: string, size: number) => {
@@ -84,11 +84,10 @@ export async function renderBlogCover(title: string): Promise<Blob> {
   ctx.textBaseline = "middle";
   layout.lines.forEach((l, i) => ctx.fillText(l, W / 2, layout.top + i * layout.size));
 
-  // Barre dégradée, seule touche de dégradé franc
+  // Barre d'accent vert, en aplat
   const bar = ctx.createLinearGradient(W / 2 - 48, 0, W / 2 + 48, 0);
-  bar.addColorStop(0, "#FF2E6E");
-  bar.addColorStop(0.55, "#B14DF5");
-  bar.addColorStop(1, "#4C7DFF");
+  bar.addColorStop(0, "#3A8660");
+  bar.addColorStop(1, "#3A8660");
   ctx.fillStyle = bar;
   ctx.beginPath();
   ctx.roundRect(W / 2 - 48, layout.barY, 96, 6, 3);

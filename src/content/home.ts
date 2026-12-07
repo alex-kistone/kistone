@@ -146,7 +146,7 @@ export const FREELANCE_SPACE = [
   { label: "Mission RPO · Scale-up SaaS · 3 j/sem.", status: "En cours", bg: "#E8F5EE", fg: "#17663F" },
   { label: "CRA d'octobre · 12 jours", status: "Validé par le client", bg: palettes.sand.soft, fg: palettes.sand.ink },
   { label: "Facture d'octobre", status: "Envoyée", bg: palettes.blue.soft, fg: palettes.blue.ink },
-  { label: "Nouvelle mission RPO · 4 recrutements Sales", status: "À consulter", bg: "#FFE3EC", fg: "#8F1747" },
+  { label: "Nouvelle mission RPO · 4 recrutements Sales", status: "À consulter", bg: "#E3F2E8", fg: "#2E6B4A" },
 ];
 
 /**

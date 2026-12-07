@@ -340,7 +340,7 @@ const Dashboard = () => {
               </Button>
               <Button variant="outline" size="sm" className="gap-2 text-xs" onClick={toggleSelectAll}>
                 {/* Case visuelle seulement : une vraie case (bouton) ne peut pas être dans un bouton. */}
-                <span aria-hidden="true" className={`flex h-4 w-4 items-center justify-center rounded-sm border border-primary ${visibleProfiles.length > 0 && selectedIds.size === visibleProfiles.length ? "bg-primary text-primary-foreground" : ""}`}>
+                <span aria-hidden="true" className={`flex h-4 w-4 items-center justify-center rounded-sm border border-primary-ink ${visibleProfiles.length > 0 && selectedIds.size === visibleProfiles.length ? "bg-primary text-primary-foreground" : ""}`}>
                   {visibleProfiles.length > 0 && selectedIds.size === visibleProfiles.length ? <Check className="h-3 w-3" /> : null}
                 </span>
                 {selectedIds.size > 0 ? `${selectedIds.size} sélectionné${selectedIds.size > 1 ? "s" : ""}` : "Tout sélectionner"}
@@ -394,7 +394,7 @@ const Dashboard = () => {
               <>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {visibleProfiles.map((profile) => (
-                    <Card key={profile.id} className={`group relative cursor-pointer transition-shadow hover:shadow-lg ${selectedIds.has(profile.id) ? "ring-2 ring-primary" : ""}`} onClick={() => setDetailProfile(profile)}>
+                    <Card key={profile.id} className={`group relative cursor-pointer transition-shadow hover:shadow-lg ${selectedIds.has(profile.id) ? "ring-2 ring-primary-ink" : ""}`} onClick={() => setDetailProfile(profile)}>
                       <div className="absolute left-3 top-3 z-10" onClick={(e) => e.stopPropagation()}>
                         <Checkbox
                           checked={selectedIds.has(profile.id)}
@@ -479,13 +479,13 @@ const Dashboard = () => {
                             <Settings2 className="h-4 w-4" />
                           </button>
                           {profile.user_id && (
-                            <button onClick={(e) => { e.stopPropagation(); setChatTarget(profile); setChatOpen(true); }} className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary" title="Envoyer un message">
+                            <button onClick={(e) => { e.stopPropagation(); setChatTarget(profile); setChatOpen(true); }} className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary-ink" title="Envoyer un message">
                               <MessageCircle className="h-4 w-4" />
                             </button>
                           )}
                           {profile.phone && <span className="text-xs text-muted-foreground">{profile.phone}</span>}
                           {profile.linkedin_url && (
-                            <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80" onClick={(e) => e.stopPropagation()}>
+                            <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-primary-ink hover:text-primary-ink/80" onClick={(e) => e.stopPropagation()}>
                               <Linkedin className="h-4 w-4" />
                             </a>
                           )}

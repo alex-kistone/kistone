@@ -40,7 +40,7 @@ function ShortlistMini() {
             <div className="min-w-0 flex-1">
               <div className="truncate text-[12px] font-semibold">{r.name}</div>
               <div className="mt-1 h-1 rounded-full bg-ks-secondary">
-                <div className="h-1 rounded-full bg-ks-pink" style={{ width: `${score}%` }} />
+                <div className="h-1 rounded-full bg-ks-green" style={{ width: `${score}%` }} />
               </div>
             </div>
             <span className="text-[12px] font-semibold">{score}%</span>

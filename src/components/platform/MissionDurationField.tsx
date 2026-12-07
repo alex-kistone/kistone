@@ -27,12 +27,12 @@ export default function MissionDurationField({ value, onChange }: { value: numbe
         className="relative flex h-6 w-full touch-none select-none items-center"
       >
         <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-ks-secondary">
-          <SliderPrimitive.Range className={v ? "absolute h-full bg-ks-pink" : "absolute h-full bg-[#D9D2C7]"} />
+          <SliderPrimitive.Range className={v ? "absolute h-full bg-ks-green" : "absolute h-full bg-[#D9D2C7]"} />
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
           aria-label="Durée en mois"
           aria-valuetext={durationLabel(value)}
-          className="block h-5 w-5 rounded-full border-2 border-ks-pink bg-white shadow-sm transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ks-pink focus-visible:ring-offset-2 active:scale-110"
+          className="block h-5 w-5 rounded-full border-2 border-ks-green-ink bg-white shadow-sm transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ks-green-ink focus-visible:ring-offset-2 active:scale-110"
         />
       </SliderPrimitive.Root>
       <div className="flex justify-between text-xs text-muted-foreground" aria-hidden="true">

@@ -14,7 +14,7 @@ export default function HomeFaq() {
           <details key={f.q} className="group py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
               {f.q}
-              <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              <span className="text-ks-green-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p className="mt-3 text-[15px] leading-[1.6] text-ks-soft">{f.a}</p>
           </details>

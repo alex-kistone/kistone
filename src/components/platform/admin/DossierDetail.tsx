@@ -178,7 +178,7 @@ const DossierDetail = ({ dossier, onChanged }: Props) => {
       </SheetHeader>
 
       {dossier.status === "rejected" && dossier.rejection_reason && (
-        <div className="rounded-lg border border-[#F5C2D3] bg-[#FFE3EC]/60 p-3 text-sm text-[#8F1747]">
+        <div className="rounded-lg border border-[#F2C4BD] bg-[#FBE4E1]/60 p-3 text-sm text-[#9A2A1E]">
           <span className="font-medium">Motif du refus : </span>{dossier.rejection_reason}
         </div>
       )}

@@ -174,7 +174,7 @@ const AdminKPIPanel = () => {
                 <p className="text-sm text-muted-foreground">CA total</p>
                 <p className="text-2xl font-bold">{formatCurrency(data.totalCA)}</p>
               </div>
-              <Euro className="h-8 w-8 text-primary opacity-70" />
+              <Euro className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>
@@ -187,7 +187,7 @@ const AdminKPIPanel = () => {
                 <p className="text-2xl font-bold">{formatCurrency(data.totalMarge)}</p>
                 <p className="text-xs text-muted-foreground">{data.avgMargePerDay} € de marge moyenne par jour travaillé</p>
               </div>
-              <TrendingUp className="h-8 w-8 text-primary opacity-70" />
+              <TrendingUp className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>
@@ -200,7 +200,7 @@ const AdminKPIPanel = () => {
                 <p className="text-2xl font-bold">{data.activeMissions}</p>
                 <p className="text-xs text-muted-foreground">{data.totalMissions} au total</p>
               </div>
-              <Briefcase className="h-8 w-8 text-primary opacity-70" />
+              <Briefcase className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>
@@ -213,7 +213,7 @@ const AdminKPIPanel = () => {
                 <p className="text-2xl font-bold">{data.conversionRate}%</p>
                 <p className="text-xs text-muted-foreground">{data.staffedNeeds}/{data.totalNeeds} besoins staffés</p>
               </div>
-              <Target className="h-8 w-8 text-primary opacity-70" />
+              <Target className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>
@@ -226,7 +226,7 @@ const AdminKPIPanel = () => {
                 <p className="text-2xl font-bold">{data.availableFreelancers}</p>
                 <p className="text-xs text-muted-foreground">sur {data.totalFreelancers} inscrits</p>
               </div>
-              <Users className="h-8 w-8 text-primary opacity-70" />
+              <Users className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>
@@ -238,7 +238,7 @@ const AdminKPIPanel = () => {
                 <p className="text-sm text-muted-foreground">Délai moyen de staffing</p>
                 <p className="text-2xl font-bold">{data.avgStaffingDays} jours</p>
               </div>
-              <Clock className="h-8 w-8 text-primary opacity-70" />
+              <Clock className="h-8 w-8 text-primary-ink opacity-70" />
             </div>
           </CardContent>
         </Card>

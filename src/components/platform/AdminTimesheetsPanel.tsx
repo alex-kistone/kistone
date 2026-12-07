@@ -358,7 +358,7 @@ const AdminTimesheetsPanel = () => {
                       isOff
                         ? "border-transparent bg-muted/40 text-muted-foreground/40"
                         : value === 1
-                        ? "border-primary bg-primary/15 text-primary ring-1 ring-primary/30"
+                        ? "border-primary-ink bg-primary/15 text-primary-ink ring-1 ring-primary-ink/30"
                         : value === 0.5
                         ? "border-accent bg-accent/15 text-accent-foreground ring-1 ring-accent/30"
                         : "border-border bg-card text-foreground"
@@ -391,7 +391,7 @@ const AdminTimesheetsPanel = () => {
 
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded border border-primary bg-primary/15" /> Journée complète
+              <span className="h-3 w-3 rounded border border-primary-ink bg-primary/15" /> Journée complète
             </span>
             <span className="flex items-center gap-1.5">
               <span className="h-3 w-3 rounded border border-accent bg-accent/15" /> Demi-journée

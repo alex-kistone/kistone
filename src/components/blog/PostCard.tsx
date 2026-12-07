@@ -16,15 +16,15 @@ function CoverTemplate({ category, badge }: { category: string; badge?: string }
       <svg viewBox="0 0 1200 800" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <radialGradient id="cv-pink" cx="0.88" cy="0.08" r="1" gradientTransform="translate(0.88 0.08) scale(0.6 0.7) translate(-0.88 -0.08)">
-            <stop offset="0" stopColor="#FF2E6E" stopOpacity="0.3" /><stop offset="0.7" stopColor="#FF2E6E" stopOpacity="0" />
+            <stop offset="0" stopColor="#A8D8B9" stopOpacity="0.55" /><stop offset="0.7" stopColor="#A8D8B9" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="cv-violet" cx="0.04" cy="1" r="1" gradientTransform="translate(0.04 1) scale(0.5 0.55) translate(-0.04 -1)">
-            <stop offset="0" stopColor="#B14DF5" stopOpacity="0.2" /><stop offset="0.7" stopColor="#B14DF5" stopOpacity="0" />
+            <stop offset="0" stopColor="#7CC29A" stopOpacity="0.25" /><stop offset="0.7" stopColor="#7CC29A" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="cv-blue" cx="1" cy="1" r="1" gradientTransform="translate(1 1) scale(0.5 0.55) translate(-1 -1)">
-            <stop offset="0" stopColor="#4C7DFF" stopOpacity="0.26" /><stop offset="0.7" stopColor="#4C7DFF" stopOpacity="0" />
+            <stop offset="0" stopColor="#A8D8B9" stopOpacity="0.4" /><stop offset="0.7" stopColor="#A8D8B9" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="cv-bar"><stop offset="0" stopColor="#FF2E6E" /><stop offset="0.55" stopColor="#B14DF5" /><stop offset="1" stopColor="#4C7DFF" /></linearGradient>
+          <linearGradient id="cv-bar"><stop offset="0" stopColor="#3A8660" /><stop offset="1" stopColor="#3A8660" /></linearGradient>
         </defs>
         <rect width="1200" height="800" fill="#F5F1EA" />
         <rect width="1200" height="800" fill="url(#cv-pink)" />

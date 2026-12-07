@@ -81,22 +81,22 @@ const ProfileDetailModal = ({ profile, open, onClose, onOpenChat, onOpenAdmin }:
       >
         <div className="absolute right-4 top-4 z-10 flex items-center gap-1">
           {onOpenAdmin && (
-            <button onClick={() => setSuggestOpen(true)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary" title="Suggérer à un client">
+            <button onClick={() => setSuggestOpen(true)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary-ink" title="Suggérer à un client">
               <UserPlus className="h-5 w-5" />
             </button>
           )}
           {onOpenAdmin && (
-            <button onClick={() => setCardOpen(true)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary" title="Fiche profil et carte LinkedIn">
+            <button onClick={() => setCardOpen(true)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary-ink" title="Fiche profil et carte LinkedIn">
               <Share2 className="h-5 w-5" />
             </button>
           )}
           {profile.linkedin_url && (
-            <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary">
+            <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary-ink">
               <Linkedin className="h-5 w-5" />
             </a>
           )}
           {profile.user_id && onOpenChat && (
-            <button onClick={() => { onOpenChat(profile); onClose(); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary" title="Envoyer un message">
+            <button onClick={() => { onOpenChat(profile); onClose(); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-primary-ink" title="Envoyer un message">
               <MessageCircle className="h-5 w-5" />
             </button>
           )}
@@ -141,7 +141,7 @@ const ProfileDetailModal = ({ profile, open, onClose, onOpenChat, onOpenAdmin }:
                   </span>
                 )}
                 {profile.linkedin_url && (
-                  <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-primary hover:text-primary/80">
+                  <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-primary-ink hover:text-primary-ink/80">
                     <Linkedin className="h-3.5 w-3.5" /> LinkedIn
                   </a>
                 )}

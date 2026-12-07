@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgba(255,46,110,0.6)] hover:-translate-y-px hover:brightness-[.93]",
+          "bg-primary text-primary-foreground shadow-[0_8px_20px_-12px_rgba(58,134,96,0.45)] hover:-translate-y-px hover:brightness-[.93]",
         destructive:
           "bg-destructive text-destructive-foreground hover:brightness-[.93]",
         outline:
@@ -18,7 +18,7 @@ const buttonVariants = cva(
         secondary:
           "bg-foreground text-background hover:brightness-125",
         ghost: "hover:bg-muted hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary-ink underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-5 py-2",

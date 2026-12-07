@@ -37,7 +37,7 @@ export default function PainSituations() {
       </ul>
       <p className="ks-reveal mt-8 text-center text-[15px] text-ks-soft md:text-base">
         Vous ne savez pas encore quel recruteur chercher ?{" "}
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-ks-ink underline decoration-[rgba(177,77,245,0.55)] decoration-2 underline-offset-4">
+        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-ks-ink underline decoration-[#A8D8B9] decoration-2 underline-offset-4">
           Évaluons votre situation en 30 minutes
         </a>
       </p>

@@ -26,7 +26,7 @@ const NotFound = () => (
       </div>
       <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium">
         {RPO_ROLE_PAGES.map((r) => (
-          <li key={r.slug}><a href={rolePath(r)} className="underline underline-offset-4 hover:text-ks-pink">{r.role}</a></li>
+          <li key={r.slug}><a href={rolePath(r)} className="underline underline-offset-4 hover:text-ks-green-ink">{r.role}</a></li>
         ))}
       </ul>
     </section>

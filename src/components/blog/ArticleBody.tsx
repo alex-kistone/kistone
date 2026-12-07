@@ -8,7 +8,7 @@ import SmartLink from "@/components/site/SmartLink";
  */
 export default function ArticleBody({ markdown }: { markdown: string }) {
   return (
-    <div className="prose prose-neutral max-w-none prose-headings:font-ks-display prose-headings:tracking-[-0.02em] prose-h2:mt-12 prose-h2:text-[28px] prose-h3:text-[21px] prose-p:leading-[1.7] prose-a:text-ks-pink prose-a:no-underline hover:prose-a:underline prose-strong:text-ks-ink prose-table:text-[15px] prose-th:bg-ks-secondary prose-th:px-3 prose-td:px-3">
+    <div className="prose prose-neutral max-w-none prose-headings:font-ks-display prose-headings:tracking-[-0.02em] prose-h2:mt-12 prose-h2:text-[28px] prose-h3:text-[21px] prose-p:leading-[1.7] prose-a:text-ks-green-ink prose-a:no-underline hover:prose-a:underline prose-strong:text-ks-ink prose-table:text-[15px] prose-th:bg-ks-secondary prose-th:px-3 prose-td:px-3">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

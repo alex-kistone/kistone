@@ -219,7 +219,7 @@ const BulkMessageDialog = ({ open, onOpenChange, adminId }: BulkMessageDialogPro
             className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             {allFilteredSelected ? (
-              <CheckSquare className="h-4 w-4 text-primary" />
+              <CheckSquare className="h-4 w-4 text-primary-ink" />
             ) : (
               <Square className="h-4 w-4" />
             )}

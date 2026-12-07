@@ -274,9 +274,9 @@ function Editor({ draft, setDraft, brief, setBrief, onClose }: {
       </div>
 
       {/* Brief pour l'IA */}
-      <Card className="border-dashed border-primary/40 bg-primary/5">
+      <Card className="border-dashed border-primary-ink/40 bg-primary/5">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg"><Sparkles className="h-5 w-5 text-primary" />Rédiger avec l'IA</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-lg"><Sparkles className="h-5 w-5 text-primary-ink" />Rédiger avec l'IA</CardTitle>
           <p className="text-sm text-muted-foreground">L'IA rédige un article optimisé pour Google et les moteurs IA : réponse dès l'introduction, questions en intertitres, FAQ, liens vers les pages métier.</p>
         </CardHeader>
         <CardContent className="space-y-4">

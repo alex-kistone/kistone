@@ -227,7 +227,7 @@ function RoleContent({ role }: { role: Role }) {
         <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {role.when.map((w, i) => (
             <li key={w.title} className="rounded-[24px] border border-[rgba(20,19,18,0.06)] bg-white p-6 shadow-ks-card">
-              <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">0{i + 1}</span>
+              <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">0{i + 1}</span>
               <h3 className="mt-3 font-ks-display text-[21px] font-semibold tracking-[-0.02em]">{w.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.55] text-ks-soft">{w.desc}</p>
             </li>
@@ -245,7 +245,7 @@ function RoleContent({ role }: { role: Role }) {
             <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Missions</h3>
             <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
               {role.missions.map((m) => (
-                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
+                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-green" aria-hidden="true" />{m}</li>
               ))}
             </ul>
           </div>
@@ -253,7 +253,7 @@ function RoleContent({ role }: { role: Role }) {
             <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Compétences clés</h3>
             <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
               {role.skills.map((m) => (
-                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
+                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-green" aria-hidden="true" />{m}</li>
               ))}
             </ul>
             <h3 className="mt-7 font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Profil type</h3>
@@ -269,7 +269,7 @@ function RoleContent({ role }: { role: Role }) {
             <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
                 {f.q}
-                <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="text-ks-green-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <p className="mt-3 text-[15px] leading-[1.6] text-ks-soft">{f.a}</p>
             </details>

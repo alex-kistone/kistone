@@ -127,7 +127,7 @@ export default function PricingPage() {
             Mis à jour le <time dateTime={PRICING.date}>{formatDate(PRICING.date)}</time> · Tarifs en € HT par jour
           </p>
           <div className="mt-8 max-w-[860px] rounded-[24px] border border-[rgba(20,19,18,0.08)] bg-white p-6 shadow-ks-card">
-            <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">En bref</p>
+            <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">En bref</p>
             <p className="mt-2 text-[17px] leading-[1.6] text-ks-ink-2">{questions[0].a}</p>
           </div>
         </header>
@@ -137,7 +137,7 @@ export default function PricingPage() {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PRICING.principles.map((p, i) => (
               <li key={p.title} className="rounded-[24px] bg-white p-6 shadow-ks-card">
-                <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">0{i + 1}</span>
+                <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">0{i + 1}</span>
                 <h3 className="mt-3 font-ks-display text-[19px] font-semibold tracking-[-0.02em]">{p.title}</h3>
                 <p className="mt-2 text-[15px] leading-[1.55] text-ks-soft">{p.desc}</p>
               </li>
@@ -170,7 +170,7 @@ export default function PricingPage() {
                       <span className="text-[13px] text-ks-subtle">{r.scope}</span>
                     </th>
                     {r.cells.map((c, i) => (
-                      <td key={i} className={cn("whitespace-nowrap px-5 py-4 font-medium", c === null ? "text-ks-pink" : "text-ks-ink")}>{cellLabel(c)}</td>
+                      <td key={i} className={cn("whitespace-nowrap px-5 py-4 font-medium", c === null ? "text-ks-green-ink" : "text-ks-ink")}>{cellLabel(c)}</td>
                     ))}
                   </tr>
                 ))}
@@ -217,7 +217,7 @@ export default function PricingPage() {
               <h3 className="font-ks-display text-[19px] font-semibold tracking-[-0.02em]">Ce que couvre la part Kistone</h3>
               <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
                 {PRICING.kistoneCovers.map((s) => (
-                  <li key={s} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{s}</li>
+                  <li key={s} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-green" aria-hidden="true" />{s}</li>
                 ))}
               </ul>
             </div>
@@ -231,8 +231,8 @@ export default function PricingPage() {
             pour {EXAMPLE.hires ?? "[à compléter]"} recrutements de postes à {money(EXAMPLE.salary)} bruts annuels en moyenne.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <div className="rounded-[28px] bg-white p-7 shadow-ks-card ring-2 ring-ks-pink">
-              <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">Recruteur freelance (RPO)</p>
+            <div className="rounded-[28px] bg-white p-7 shadow-ks-card ring-2 ring-ks-green-ink">
+              <p className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-green-ink">Recruteur freelance (RPO)</p>
               <dl className="mt-5 space-y-3 text-[15px]">
                 <div className="flex justify-between gap-4"><dt className="text-ks-soft">TJM</dt><dd className="font-medium">{money(EXAMPLE.tjm)} HT</dd></div>
                 <div className="flex justify-between gap-4"><dt className="text-ks-soft">Jours réalisés</dt><dd className="font-medium">{t.days ?? "[à compléter]"}</dd></div>
@@ -265,7 +265,7 @@ export default function PricingPage() {
               <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
                   {f.q}
-                  <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="text-ks-green-ink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
                 <p className="mt-3 text-[15px] leading-[1.6] text-ks-soft">{f.a}</p>
               </details>

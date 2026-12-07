@@ -234,7 +234,7 @@ const AdminGlobalPipelinePanel = () => {
                         key={s.id}
                         onClick={() => need && goToNeed(need.id)}
                         className={cn(
-                          "w-full text-left rounded-lg border bg-card p-3 shadow-sm transition hover:shadow-md hover:border-primary/40",
+                          "w-full text-left rounded-lg border bg-card p-3 shadow-sm transition hover:shadow-md hover:border-primary-ink/40",
                           isStale && "border-orange-400/60"
                         )}
                       >

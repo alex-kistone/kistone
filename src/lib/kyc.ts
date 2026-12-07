@@ -33,7 +33,7 @@ export const KYC_STATUS: Record<KycStatus, { label: string; tone: string }> = {
   incomplete: { label: "À compléter", tone: "bg-secondary text-foreground" },
   submitted: { label: "En cours de vérification", tone: "bg-[#EDF3FB] text-[#1E4F8F]" },
   approved: { label: "Validé", tone: "bg-[#E8F5EE] text-[#17663F]" },
-  rejected: { label: "À corriger", tone: "bg-[#FFE3EC] text-[#8F1747]" },
+  rejected: { label: "À corriger", tone: "bg-[#FBE4E1] text-[#9A2A1E]" },
 };
 
 export interface KycDocSpec {

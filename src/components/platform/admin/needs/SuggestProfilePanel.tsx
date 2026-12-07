@@ -118,7 +118,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
   };
 
   return (
-    <div className="space-y-3 rounded-lg border border-dashed border-primary/40 bg-primary/5 p-4">
+    <div className="space-y-3 rounded-lg border border-dashed border-primary-ink/40 bg-primary/5 p-4">
       <div className="flex flex-col gap-2">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -168,7 +168,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className={cn("h-7 text-xs", tjmActive && "border-primary text-primary")}>
+              <Button variant="outline" size="sm" className={cn("h-7 text-xs", tjmActive && "border-primary-ink text-primary-ink")}>
                 {tjmActive ? `${tjmRange[0]}€ - ${tjmRange[1]}€` : "TJM"}
               </Button>
             </PopoverTrigger>
@@ -195,7 +195,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className={cn("h-7 text-xs", skills.length > 0 && "border-primary text-primary")}>
+              <Button variant="outline" size="sm" className={cn("h-7 text-xs", skills.length > 0 && "border-primary-ink text-primary-ink")}>
                 Métiers {skills.length > 0 && `(${skills.length})`}
               </Button>
             </PopoverTrigger>
@@ -218,7 +218,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className={cn("h-7 text-xs", sectors.length > 0 && "border-primary text-primary")}>
+              <Button variant="outline" size="sm" className={cn("h-7 text-xs", sectors.length > 0 && "border-primary-ink text-primary-ink")}>
                 Secteurs {sectors.length > 0 && `(${sectors.length})`}
               </Button>
             </PopoverTrigger>
@@ -241,7 +241,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className={cn("h-7 gap-1 text-xs", rating > 0 && "border-primary text-primary")}>
+              <Button variant="outline" size="sm" className={cn("h-7 gap-1 text-xs", rating > 0 && "border-primary-ink text-primary-ink")}>
                 <Star className={cn("h-3 w-3", rating > 0 && "fill-amber-400 text-amber-400")} aria-hidden="true" />
                 {rating > 0 ? `≥ ${rating}★` : "Note"}
               </Button>
@@ -289,7 +289,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
                   className={cn(
                     "flex cursor-pointer items-center justify-between rounded-md border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     selected
-                      ? "border-primary bg-primary/10"
+                      ? "border-primary-ink bg-primary/10"
                       : dup
                         ? "border-orange-300 bg-orange-50/50 hover:bg-orange-50 dark:bg-orange-950/20 dark:hover:bg-orange-950/30"
                         : "border-border hover:bg-muted/50",
@@ -336,7 +336,7 @@ const SuggestProfilePanel = ({ need, needs, suggestions, profiles, onAdd, onCanc
                       </p>
                     )}
                   </div>
-                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />}
+                  {selected && <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />}
                 </div>
               );
             })

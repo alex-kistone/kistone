@@ -213,7 +213,7 @@ const OpenNeeds = () => {
                     )}
 
                     {hasApplied ? (
-                      <div className="flex items-center gap-2 text-sm text-primary">
+                      <div className="flex items-center gap-2 text-sm text-primary-ink">
                         <Check className="h-4 w-4" />
                         Candidature envoyée
                       </div>

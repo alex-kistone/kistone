@@ -35,10 +35,18 @@ export default {
   				subtle: '#6B665F',
   				line: 'rgba(20,19,18,0.07)',
   				'line-strong': 'rgba(20,19,18,0.12)',
-  				pink: '#FF2E6E',
-  				'pink-hover': '#ED2B66',
-  				'pink-100': '#FFE3EC',
-  				'pink-ink': '#8F1747',
+  				// Accent vert pastel de la charte sales.kistone.fr (remplace le rose #FF2E6E)
+  				green: '#A8D8B9',
+  				'green-hover': '#93CDA8',
+  				'green-mid': '#7CC29A',
+  				'green-ink': '#3A8660',
+  				'green-deep': '#2E6B4A',
+  				'green-100': '#E3F2E8',
+  				// Anciens noms conservés par sécurité (classes construites dynamiquement)
+  				pink: '#3A8660',
+  				'pink-hover': '#2E6B4A',
+  				'pink-100': '#E3F2E8',
+  				'pink-ink': '#2E6B4A',
   				dark: '#141312',
   				'dark-fg': '#F5F1EA',
   				'dark-muted': '#B9B3AA',
@@ -51,7 +59,8 @@ export default {
   			foreground: 'hsl(var(--foreground))',
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				foreground: 'hsl(var(--primary-foreground))',
+  				ink: 'hsl(var(--primary-ink))'
   			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',
@@ -120,8 +129,10 @@ export default {
   			'ks-card-hover': '0 2px 4px rgba(20,19,18,0.04), 0 28px 56px -24px rgba(60,40,20,0.26)',
   			'ks-pop': '0 30px 60px -24px rgba(60,40,20,0.3)',
   			'ks-window': '0 2px 4px rgba(20,19,18,0.04), 0 40px 80px -40px rgba(60,40,20,0.28)',
-  			'ks-pink': '0 14px 30px -12px rgba(255,46,110,0.6)',
-  			'ks-pink-sm': '0 8px 20px -10px rgba(255,46,110,0.6)',
+  			'ks-green': '0 14px 30px -14px rgba(58,134,96,0.45)',
+  			'ks-green-sm': '0 8px 20px -12px rgba(58,134,96,0.45)',
+  			'ks-pink': '0 14px 30px -14px rgba(58,134,96,0.45)',
+  			'ks-pink-sm': '0 8px 20px -12px rgba(58,134,96,0.45)',
   			'2xs': 'var(--shadow-2xs)',
   			xs: 'var(--shadow-xs)',
   			sm: 'var(--shadow-sm)',

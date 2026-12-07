@@ -24,8 +24,8 @@ export const CONTRACT_STATUS: Record<ContractStatus, { label: string; tone: stri
   draft: { label: "À signer", tone: "bg-secondary text-foreground" },
   sent: { label: "Envoyé pour signature", tone: "bg-[#EDF3FB] text-[#1E4F8F]" },
   signed: { label: "Signé", tone: "bg-[#E8F5EE] text-[#17663F]" },
-  declined: { label: "Signature refusée", tone: "bg-[#FFE3EC] text-[#8F1747]" },
-  expired: { label: "Demande expirée", tone: "bg-[#FFE3EC] text-[#8F1747]" },
+  declined: { label: "Signature refusée", tone: "bg-[#FBE4E1] text-[#9A2A1E]" },
+  expired: { label: "Demande expirée", tone: "bg-[#FBE4E1] text-[#9A2A1E]" },
 };
 
 export const PARTY_LABEL: Record<KycParty, string> = { client: "Client", freelance: "Freelance" };

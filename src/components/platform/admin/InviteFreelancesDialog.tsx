@@ -184,7 +184,7 @@ export default function InviteFreelancesDialog({ registeredEmails, target = "fre
                     type="button"
                     onClick={() => changeAudience(value)}
                     aria-pressed={audience === value}
-                    className={`rounded-lg border p-3 text-left transition-colors ${audience === value ? "border-primary bg-primary/5" : "border-border hover:bg-muted"}`}
+                    className={`rounded-lg border p-3 text-left transition-colors ${audience === value ? "border-primary-ink bg-primary/5" : "border-border hover:bg-muted"}`}
                   >
                     <span className="block text-sm font-medium">{title}</span>
                     <span className="block text-xs text-muted-foreground">{hint}</span>
