@@ -56,7 +56,7 @@ function DesktopMenus() {
               aria-controls={`menu-${m.id}`}
               onClick={() => setOpen(isOpen ? null : m.id)}
               className={cn(
-                "flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[15px] text-ks-ink-2 transition-colors hover:bg-[rgba(20,19,18,0.05)]",
+                "flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[15px] text-[#E4E2EE] transition-colors hover:bg-[rgba(245,241,234,0.08)]",
                 isOpen && "bg-[rgba(20,19,18,0.05)]",
               )}
             >
@@ -95,7 +95,7 @@ function DesktopMenus() {
         <SmartLink
           key={l.href}
           href={l.href}
-          className="flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] text-ks-ink-2 transition-colors hover:bg-[rgba(20,19,18,0.05)]"
+          className="flex h-10 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] text-[#E4E2EE] transition-colors hover:bg-[rgba(245,241,234,0.08)]"
         >
           {l.label}
         </SmartLink>
@@ -198,10 +198,10 @@ export default function Navbar() {
     <>
     {/* Bandeau de prise de rendez-vous : visiteurs seulement */}
     {ready && !loggedIn && <PromoBanner />}
-    <header className="sticky top-0 z-40 border-b border-ks-line bg-[rgba(245,241,234,0.82)] backdrop-blur-[16px]">
+    <header className="sticky top-0 z-40 border-b border-[rgba(245,241,234,0.08)] bg-[#1A1A2E]">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-8 lg:px-12">
         <div className="flex items-center gap-10">
-          <Logo />
+          <Logo tone="dark" />
           <DesktopMenus />
         </div>
         <div className="flex items-center gap-2.5">
