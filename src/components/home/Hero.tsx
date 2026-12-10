@@ -102,7 +102,7 @@ export default function Hero() {
         <HeroDecor />
         <h1 className="ks-reveal max-w-[1100px] font-ks-display text-[46px] font-bold leading-none tracking-[-0.05em] text-[#F5F1EA] md:mt-6 md:text-[64px] md:leading-[0.98] md:tracking-[-0.048em] lg:text-[84px] xl:text-[96px]">
           {HERO.titleLead}
-          <br className="hidden sm:block" /> {HERO.titleBefore}<span className="ks-grad-text">{HERO.titleHighlight}</span>
+          <br className="hidden sm:block" /> {HERO.titleBefore}<span className="text-ks-pink">{HERO.titleHighlight}</span>
         </h1>
 
         <FunctionsUnderline words={HERO.functions} />

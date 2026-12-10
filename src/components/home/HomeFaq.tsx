@@ -7,9 +7,10 @@ import { HOME_FAQ } from "@/content/home";
  */
 export default function HomeFaq() {
   return (
-    <Section id="faq">
+    <div className="mt-24 bg-[#1A1A2E] py-20 text-[#F5F1EA] md:mt-[140px] md:py-[120px]">
+    <Section id="faq" className="!mt-0">
       <SectionHeader title="Questions fréquentes." />
-      <div className="ks-reveal mx-auto mt-8 max-w-[860px] divide-y divide-[rgba(20,19,18,0.08)] rounded-[24px] bg-white px-6 shadow-ks-card md:mt-14 md:px-8">
+      <div className="ks-reveal mx-auto mt-8 max-w-[860px] divide-y divide-[rgba(20,19,18,0.08)] rounded-[24px] bg-white px-6 text-ks-ink shadow-ks-card md:mt-14 md:px-8">
         {HOME_FAQ.map((f) => (
           <details key={f.q} className="group py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
@@ -21,5 +22,6 @@ export default function HomeFaq() {
         ))}
       </div>
     </Section>
+    </div>
   );
 }
