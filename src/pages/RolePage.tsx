@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import SEO from "@/components/SEO";
 import SiteLayout from "@/components/site/SiteLayout";
 import PageSection from "@/components/site/PageSection";
@@ -14,9 +14,15 @@ import { restRpc } from "@/integrations/supabase/lazy";
 import { palettes } from "@/lib/palettes";
 import { rhythmLabel, verticalOf } from "@/lib/verticals";
 import { cn } from "@/lib/utils";
+import { saveHomeBrief } from "@/lib/homeBrief";
+import StickyCta from "@/components/site/StickyCta";
 
 const BASE_URL = "https://kistone.fr";
+/** Grille pleine sur 3 colonnes : 3 profils, ou 6 quand il y a assez de vrais profils. */
 const MIN_SHOWN = 3;
+const FULL_GRID = 6;
+/** Appel à l'action unique du site. */
+const CTA_LABEL = "Je cherche un RPO";
 
 type Shown = { name: string; job: string; xp: number | null; specialties: string[]; days: number | null; available: boolean; rating: number | null };
 
@@ -34,7 +40,7 @@ function useProfiles(role: Role): Shown[] {
     restRpc<Featured[]>("list_featured_freelances", { _vertical: role.vertical, _limit: 12 }).then((data) => {
       if (!alive || !Array.isArray(data)) return;
       const matching = (data as Featured[]).filter((f) => !role.metiers || (f.specialties ?? []).some((s) => role.metiers!.includes(s)));
-      setReal(matching.slice(0, 4).map((f) => ({
+      setReal(matching.slice(0, FULL_GRID).map((f) => ({
         name: f.display_name,
         job: f.job_title || role.role,
         xp: f.years_experience,
@@ -46,7 +52,9 @@ function useProfiles(role: Role): Shown[] {
     });
     return () => { alive = false; };
   }, [role.vertical, role.role, role.metiers]);
-  return real.length >= MIN_SHOWN ? real : [...real, ...samples].slice(0, Math.max(MIN_SHOWN, real.length));
+  if (real.length >= FULL_GRID) return real.slice(0, FULL_GRID);
+  // Moins de 6 vrais profils : on en montre 3 (complétés par des exemples si besoin)
+  return [...real, ...samples].slice(0, MIN_SHOWN);
 }
 
 function Stars({ n }: { n: number }) {
@@ -61,35 +69,47 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-function ProfileCard({ p, palette }: { p: Shown; palette: string }) {
+/** Carte profil cliquable : ouvre le formulaire avec ce profil indiqué dans la demande. */
+function ProfileCard({ p, palette, onPick }: { p: Shown; palette: string; onPick: (p: Shown) => void }) {
   const tint = palettes[palette as keyof typeof palettes];
   const initials = p.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
-    <li className="flex flex-col gap-4 rounded-[24px] border border-[rgba(20,19,18,0.06)] bg-white p-5 shadow-ks-card">
-      <div className="flex items-center gap-3.5">
+    <li className="flex">
+      <button
+        type="button"
+        onClick={() => onPick(p)}
+        aria-label={`Ce profil m'intéresse : ${p.name}, ${p.job}`}
+        className="group flex w-full flex-col gap-4 rounded-[24px] border border-[rgba(20,19,18,0.06)] bg-white p-5 text-left shadow-ks-card transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(20,19,18,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ks-pink"
+      >
+      <span className="flex items-center gap-3.5">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-ks-display text-[16px] font-semibold" style={{ background: tint.tint, color: tint.ink }} aria-hidden="true">
           {initials}
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-ks-display text-[19px] font-semibold tracking-[-0.02em]">{p.name}</p>
-          <p className="truncate text-[13px] text-ks-soft">{p.job}{p.xp ? ` · ${p.xp} ans` : ""}</p>
-        </div>
+        <span className="block min-w-0 flex-1">
+          <span className="block truncate font-ks-display text-[19px] font-semibold tracking-[-0.02em]">{p.name}</span>
+          {/* Le métier est l'information clé : sur deux lignes plutôt que coupé */}
+          <span className="line-clamp-2 text-[13px] leading-[1.35] text-ks-soft">{p.job}{p.xp ? <span className="whitespace-nowrap">{` · ${p.xp} ans`}</span> : ""}</span>
+        </span>
         {p.rating ? <Stars n={p.rating} /> : <span className="text-[12px] text-ks-subtle">Exemple</span>}
-      </div>
+      </span>
       {p.specialties.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5">
+        <span className="flex flex-wrap gap-1.5">
           {p.specialties.map((s) => (
-            <li key={s} className="rounded-full bg-[#F1ECE5] px-2.5 py-1 text-[12px] text-ks-ink-2">{s}</li>
+            <span key={s} className="rounded-full bg-[#F1ECE5] px-2.5 py-1 text-[12px] text-ks-ink-2">{s}</span>
           ))}
-        </ul>
+        </span>
       )}
-      <div className="mt-auto flex items-center justify-between border-t border-[rgba(20,19,18,0.08)] pt-3 text-[13px]">
+      <span className="mt-auto flex items-center justify-between border-t border-[rgba(20,19,18,0.08)] pt-3 text-[13px]">
         <span className="font-semibold">{rhythmLabel(p.days)}</span>
         <span className={cn("flex items-center gap-1.5 text-[12px] font-medium", p.available ? "text-[#17663F]" : "text-ks-soft")}>
           <span className={cn("h-1.5 w-1.5 rounded-full", p.available ? "bg-[#2F9A63]" : "bg-[#B8B0A4]")} aria-hidden="true" />
           {p.available ? "Disponible" : "Bientôt disponible"}
         </span>
-      </div>
+      </span>
+      <span className="text-[13px] font-semibold text-ks-ink transition-colors group-hover:text-ks-pink">
+        Ce profil m'intéresse <span aria-hidden="true">→</span>
+      </span>
+      </button>
     </li>
   );
 }
@@ -118,6 +138,15 @@ export default function RolePage() {
 function RoleContent({ role }: { role: Role }) {
   const v = verticalOf(role.vertical);
   const profiles = useProfiles(role);
+  const navigate = useNavigate();
+  // Clic sur une carte : le profil est repris dans la demande (récapitulatif et email à Kistone)
+  const pickProfile = (p: Shown) => {
+    const who = p.rating ? `${p.name}, ${p.job}` : p.job;
+    const xp = p.xp ? `, ${p.xp} ans d'expérience` : "";
+    const tags = p.specialties.length ? ` (${p.specialties.join(", ")})` : "";
+    saveHomeBrief(`Je cherche un ${role.role} freelance. Profil qui m'intéresse : ${who}${xp}${tags}.`);
+    navigate(needHref);
+  };
   const needHref = `${ROUTES.recruit}?fonction=${role.vertical}`;
   const url = `${BASE_URL}${rolePath(role)}`;
 
@@ -125,7 +154,7 @@ function RoleContent({ role }: { role: Role }) {
     { value: "48 h", label: "pour un premier profil présélectionné" },
     { value: "1 sem.", label: "pour démarrer la mission" },
     { value: "1 à 5 j", label: "par semaine, ajustables" },
-    { value: `${role.rate[0]}–${role.rate[1]} €`, label: "Budget indicatif HT par jour" },
+    { value: `${role.rate[0]}–${role.rate[1]}\u00a0€`, label: "Budget indicatif HT par jour" },
   ];
 
   const jsonLd = [
@@ -176,9 +205,9 @@ function RoleContent({ role }: { role: Role }) {
           {role.h1.split(role.highlight).flatMap((part, i) => (i === 0 ? [part] : [<Highlight key={i}>{role.highlight}</Highlight>, part]))}
         </h1>
         <p className="mt-6 max-w-[760px] text-lg leading-[1.5] text-ks-soft md:text-xl">{role.lead}</p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Cta href={needHref} variant="studio" size="lg" arrow>Accédez aux profils {v.short}</Cta>
-          <Cta href="#profils" size="lg" variant="secondary">Voir les profils</Cta>
+        <div id="role-hero-cta" className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Cta href={needHref} variant="studio" size="lg" arrow>{CTA_LABEL}</Cta>
+          <Cta href={ROUTES.freelance} size="lg" variant="secondary">Je suis freelance</Cta>
         </div>
 
         {/* En bref : définition et repères, en tête de page pour être cités tels quels */}
@@ -202,10 +231,10 @@ function RoleContent({ role }: { role: Role }) {
           Derniers profils inscrits sur Kistone, notés 4 ou 5 étoiles après entretien. Identités complètes communiquées lors de la mise en relation.
         </p>
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {profiles.map((p) => <ProfileCard key={p.name} p={p} palette={v.palette} />)}
+          {profiles.map((p) => <ProfileCard key={p.name} p={p} palette={v.palette} onPick={pickProfile} />)}
         </ul>
-        <div className="mt-8">
-          <Cta href={needHref} arrow>Recevoir des profils {v.short}</Cta>
+        <div id="role-profiles-cta" className="mt-8">
+          <Cta href={needHref} arrow>{CTA_LABEL}</Cta>
         </div>
       </Section>
 
@@ -215,7 +244,7 @@ function RoleContent({ role }: { role: Role }) {
           {figures.map((f) => (
             <div key={f.label} className="rounded-[24px] bg-white p-6 shadow-ks-card">
               <dt className="sr-only">{f.label}</dt>
-              <dd className="font-ks-display text-[34px] font-bold tracking-[-0.04em] md:text-[40px]">{f.value}</dd>
+              <dd className="whitespace-nowrap font-ks-display text-[34px] font-bold tracking-[-0.04em] md:text-[40px]">{f.value}</dd>
               <dd className="mt-1 text-[15px] text-ks-soft">{f.label}</dd>
             </div>
           ))}
@@ -227,7 +256,7 @@ function RoleContent({ role }: { role: Role }) {
         <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {role.when.map((w, i) => (
             <li key={w.title} className="rounded-[24px] border border-[rgba(20,19,18,0.06)] bg-white p-6 shadow-ks-card">
-              <span className="font-ks-mono text-[11px] uppercase tracking-[0.14em] text-ks-pink">0{i + 1}</span>
+              <span className="font-ks-display text-[28px] font-bold leading-none tracking-[-0.04em] text-ks-pink">0{i + 1}</span>
               <h3 className="mt-3 font-ks-display text-[21px] font-semibold tracking-[-0.02em]">{w.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.55] text-ks-soft">{w.desc}</p>
             </li>
@@ -235,38 +264,11 @@ function RoleContent({ role }: { role: Role }) {
         </ul>
       </Section>
 
-      {/* Définition et fiche de poste */}
-      <Section bolt="-right-16 top-0 h-[480px] w-auto rotate-[12deg]" title={`${role.role} : définition et fiche de poste`}>
-        <div className="mt-8 max-w-[820px] space-y-4 text-[17px] leading-[1.65] text-ks-ink-2">
-          {role.definition.map((p) => <p key={p}>{p}</p>)}
-        </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[24px] bg-white p-7 shadow-ks-card">
-            <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Missions</h3>
-            <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
-              {role.missions.map((m) => (
-                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-[24px] bg-white p-7 shadow-ks-card">
-            <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Compétences clés</h3>
-            <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
-              {role.skills.map((m) => (
-                <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
-              ))}
-            </ul>
-            <h3 className="mt-7 font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Profil type</h3>
-            <p className="mt-3 text-[15px] leading-[1.55] text-ks-ink-2">{role.profile}</p>
-          </div>
-        </div>
-      </Section>
-
       {/* FAQ */}
       <Section bolt="-left-10 bottom-0 h-[220px] w-auto rotate-[20deg]" title={`Tout savoir sur le ${role.role}`}>
         <div className="mt-8 max-w-[860px] divide-y divide-[rgba(20,19,18,0.08)] rounded-[24px] bg-white px-6 shadow-ks-card md:px-8">
-          {role.faq.map((f) => (
-            <details key={f.q} className="group py-5">
+          {role.faq.map((f, i) => (
+            <details key={f.q} open={i === 0} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-ks-display text-[18px] font-semibold tracking-[-0.01em]">
                 {f.q}
                 <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
@@ -277,14 +279,49 @@ function RoleContent({ role }: { role: Role }) {
         </div>
       </Section>
 
+      {/* Fiche métier : utile au référencement, repliée pour ne pas couper le parcours de l'acheteur */}
+      <Section title={`${role.role}\u00a0: définition et fiche de poste`}>
+        <details className="group mt-8 rounded-[24px] bg-white shadow-ks-card">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-ks-display text-[18px] font-semibold tracking-[-0.01em] md:px-8">
+            Définition, missions, compétences clés et profil type
+            <span className="text-ks-pink transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <div className="border-t border-[rgba(20,19,18,0.08)] px-6 pb-8 pt-6 md:px-8">
+            <div className="max-w-[820px] space-y-4 text-[17px] leading-[1.65] text-ks-ink-2">
+              {role.definition.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <div className="mt-8 grid gap-8 lg:grid-cols-2">
+              <div>
+                <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Missions</h3>
+                <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
+                  {role.missions.map((m) => (
+                    <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Compétences clés</h3>
+                <ul className="mt-4 space-y-2.5 text-[15px] leading-[1.55] text-ks-ink-2">
+                  {role.skills.map((m) => (
+                    <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ks-pink" aria-hidden="true" />{m}</li>
+                  ))}
+                </ul>
+                <h3 className="mt-7 font-ks-display text-[22px] font-semibold tracking-[-0.02em]">Profil type</h3>
+                <p className="mt-3 text-[15px] leading-[1.55] text-ks-ink-2">{role.profile}</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </Section>
+
       {/* Appel final et autres métiers */}
-      <section className="mx-auto mt-24 max-w-ks px-5 md:mt-32 md:px-8 xl:px-0">
+      <section id="role-final-cta" className="mx-auto mt-24 max-w-ks px-5 md:mt-32 md:px-8 xl:px-0">
         <div className="rounded-[32px] bg-ks-dark px-7 py-12 text-ks-dark-fg md:px-14 md:py-16">
           <h2 className="max-w-[720px] font-ks-display text-[32px] font-bold leading-[1.05] tracking-[-0.04em] md:text-[48px]">
             Votre {role.role} en quelques jours, pas en quelques mois.
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Cta href={needHref} size="lg" arrow>Accédez aux profils {v.short}</Cta>
+            <Cta href={needHref} size="lg" arrow>{CTA_LABEL}</Cta>
             <Cta href={ROUTES.freelance} size="lg" variant="ghost-dark">Je suis {v.short} freelance</Cta>
           </div>
           <nav aria-label="Autres métiers" className="mt-12 border-t border-[rgba(245,241,234,0.12)] pt-6">
@@ -301,6 +338,7 @@ function RoleContent({ role }: { role: Role }) {
           </nav>
         </div>
       </section>
+      <StickyCta href={needHref} label={CTA_LABEL} hideWhenVisible={["role-hero-cta", "role-profiles-cta", "role-final-cta"]} />
     </SiteLayout>
   );
 }

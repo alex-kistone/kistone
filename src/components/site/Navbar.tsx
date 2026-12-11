@@ -194,10 +194,12 @@ function MobileMenu() {
 
 export default function Navbar() {
   const { loggedIn, ready } = useAccount();
+  const { pathname } = useLocation();
   return (
     <>
     {/* Bandeau de prise de rendez-vous : visiteurs seulement */}
-    {ready && !loggedIn && <PromoBanner />}
+    {/* Pas sur les pages métier : un seul appel à l'action, « Je cherche un RPO » */}
+    {ready && !loggedIn && !pathname.startsWith("/recruter/") && <PromoBanner />}
     <header className="sticky top-0 z-40 border-b border-[rgba(245,241,234,0.08)] bg-[#1A1A2E]">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-8 lg:px-12">
         <div className="flex items-center gap-10">

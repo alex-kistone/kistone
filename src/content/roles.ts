@@ -65,6 +65,7 @@ export const ROLE_PAGES: RolePage[] = [
       { title: "Un pic d'embauches", desc: "Une levée de fonds ou un nouveau produit : vous devez recruter 5, 10 ou 20 personnes en quelques mois." },
       { title: "Une DSI à renforcer", desc: "Grand compte : des postes SI ouverts en parallèle, et une équipe recrutement qui ne couvre pas tout." },
       { title: "Des managers trop sollicités", desc: "Vos équipes techniques passent trop de temps à trier des CV au lieu de construire." },
+      { title: "Une équipe Data & IA à créer", desc: "Vos premiers data engineers, data scientists ou ML engineers : des métiers récents, difficiles à évaluer sans expertise." },
     ],
     definition: [
       "Le RPO (Recruitment Process Outsourcing) consiste à confier tout ou partie de vos recrutements à un recruteur externe qui travaille comme un membre de votre équipe : il utilise vos outils, parle au nom de votre entreprise et rend compte à vos managers.",
@@ -119,6 +120,7 @@ export const ROLE_PAGES: RolePage[] = [
       { title: "Un marketing à structurer", desc: "Acquisition, contenu, produit : des postes différents, que votre équipe ne sait pas tous évaluer." },
       { title: "Des recrues qui ne tiennent pas", desc: "Un bon discours en entretien ne fait pas un bon commercial : il faut évaluer les résultats passés." },
       { title: "Des dirigeants trop sollicités", desc: "Le fondateur ou le directeur commercial passe ses journées à recruter plutôt qu'à vendre." },
+      { title: "Un pic de recrutements commerciaux", desc: "Une levée de fonds ou un nouveau budget : plusieurs SDR, Account Executives ou managers à recruter en quelques mois." },
     ],
     definition: [
       "Le RPO (Recruitment Process Outsourcing) consiste à confier tout ou partie de vos recrutements à un recruteur externe qui travaille comme un membre de votre équipe : il utilise vos outils, parle au nom de votre entreprise et rend compte à vos managers.",
@@ -172,6 +174,7 @@ export const ROLE_PAGES: RolePage[] = [
       { title: "Un process à structurer", desc: "Chaque manager évalue à sa façon : il faut des critères partagés et des entretiens comparables." },
       { title: "Un volume de candidatures à traiter", desc: "Beaucoup de CV reçus, peu de temps pour les trier et répondre à chacun." },
       { title: "Des erreurs de recrutement", desc: "Des embauches qui ne tiennent pas : il faut objectiver les décisions avant de signer." },
+      { title: "Un pic d'embauches", desc: "Une ouverture de site, un nouveau contrat ou une saison chargée : de nombreux postes à pourvoir vite." },
     ],
     definition: [
       "Le RPO (Recruitment Process Outsourcing) consiste à confier tout ou partie de vos recrutements à un recruteur externe qui travaille comme un membre de votre équipe : il utilise vos outils, parle au nom de votre entreprise et rend compte à vos managers.",
@@ -227,6 +230,7 @@ export const ROLE_PAGES: RolePage[] = [
       { title: "Une équipe Talent à piloter", desc: "Vos recruteurs ont besoin d'un cap, d'un manager et d'objectifs partagés." },
       { title: "Un plan de recrutement à préparer", desc: "Une levée de fonds ou un budget à venir : il faut prioriser les postes et dimensionner l'équipe." },
       { title: "Un poste à tenir en attendant", desc: "Votre Head of TA est parti ou le poste n'est pas encore ouvert : la fonction continue d'avancer." },
+      { title: "Une marque employeur à construire", desc: "Les bons candidats ne vous connaissent pas encore : il faut un discours, des canaux et des ambassadeurs." },
     ],
     definition: [
       "Un Head of TA (Head of Talent Acquisition) dirige la fonction recrutement d'une entreprise : il définit les process, choisit les outils, pilote l'équipe et rend compte à la direction.",
